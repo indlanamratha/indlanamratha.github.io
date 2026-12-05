@@ -2,334 +2,462 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Namratha Indla — Data Scientist</title>
-<meta name="description" content="Namratha Indla — Data Scientist specializing in Machine Learning & Applied AI. ML pipelines, model explainability, and full-stack engineering.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namratha Indla · namratha.os</title>
+<meta name="description" content="Namratha Indla (Nam), software engineer in Boston. Java, Spring Boot, Python, FastAPI, React.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
+<style>
+:root{
+  --paper:#f4efe6; --ink:#1d1b19; --soft:#6d665e; --card:#fffdf9;
+  --sage:#cfe3c8; --peach:#ffd3b0; --lilac:#ddd3f5; --butter:#fbe7a1; --sky:#cde4f5; --rose:#f6c9d0;
+  --sans:'Space Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace; --serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);overflow:hidden;
+  background-image:radial-gradient(rgba(29,27,25,.13) 1px,transparent 1.4px);background-size:22px 22px}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg.logo{width:18px;height:18px;fill:currentColor;flex:none}
+
+
+/* ---------- menu bar ---------- */
+.menubar{position:fixed;top:0;left:0;right:0;height:38px;display:flex;align-items:center;gap:22px;padding:0 18px;background:rgba(255,253,249,.85);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink);z-index:50;font-size:14px}
+.menubar .brand{font-weight:700;display:flex;align-items:center;gap:8px}
+.menubar .brand i{width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:inset -4px 0 0 var(--peach)}
+.menubar .m{color:var(--soft)} .menubar .m:hover{color:var(--ink)}
+.menubar .right{margin-left:auto;display:flex;gap:18px;align-items:center;font-family:var(--mono);font-size:13px}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3fae5a;margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(63,174,90,.18)}}
+
+/* ---------- desktop ---------- */
+#desk{position:fixed;inset:38px 0 0 0}
+.icons{position:absolute;top:26px;left:22px;display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:14px 10px}
+.icon{width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:10px;font-size:13px;text-align:center;line-height:1.2}
+.icon .tile{width:54px;height:54px;border:2px solid var(--ink);border-radius:14px;display:grid;place-items:center;font-size:26px;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.icon:hover .tile{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.icon:active .tile{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.icon:focus-visible{outline:2px dashed var(--ink)}
+
+.hero{position:absolute;right:6vw;bottom:15vh;text-align:right;pointer-events:none;max-width:60vw}
+.hero .hi{font:400 20px var(--mono);color:var(--soft)}
+.hero h1{font:400 clamp(60px,7.6vw,124px)/.92 var(--serif);letter-spacing:-.01em}
+.hero p{font:500 clamp(16px,1.5vw,21px)/1.5 var(--sans);margin-top:16px}
+.hero .wave{display:inline-block;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}}
+
+.sticky{position:absolute;width:230px;padding:18px 18px 22px;font:14px/1.5 var(--sans);box-shadow:3px 4px 0 rgba(0,0,0,.12);cursor:grab;user-select:none}
+.sticky b{display:block;font:700 12px var(--mono);letter-spacing:.06em;margin-bottom:6px}
+.sticky::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08);transform:rotate(-3deg)}
+
+/* ---------- dock ---------- */
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);z-index:45}
+.dock a,.dock button{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;border:2px solid transparent;position:relative;transition:transform .15s}
+.dock a:hover,.dock button:hover{transform:translateY(-6px);border-color:var(--ink)}
+.dock svg{width:24px;height:24px;fill:currentColor}
+.dock .sep{width:2px;background:var(--ink);opacity:.2;margin:4px 2px}
+.dock [data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:58px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--paper);font:12px var(--mono);padding:4px 8px;border-radius:6px}
+
+/* ---------- windows ---------- */
+.win{position:absolute;background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:7px 7px 0 var(--ink);display:none;flex-direction:column;min-width:300px;max-height:calc(100vh - 150px);overflow:hidden;animation:pop .22s ease-out}
+.win.open{display:flex}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.bar{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:2px solid var(--ink);cursor:grab;user-select:none;font:500 13px var(--mono)}
+.bar:active{cursor:grabbing}
+.bar .ttl{flex:1}
+.bar button{width:22px;height:22px;border:2px solid var(--ink);border-radius:6px;font:700 13px/1 var(--mono);display:grid;place-items:center;background:var(--card)}
+.bar button:hover{background:var(--ink);color:var(--card)}
+.body{padding:22px 24px;overflow:auto;font-size:15.5px;line-height:1.6}
+.body h2{font:700 22px var(--sans);margin-bottom:6px}
+.body h3{font:700 17px var(--sans)}
+.muted{color:var(--soft)}
+.mono{font-family:var(--mono)}
+.hl{background:linear-gradient(transparent 58%,var(--butter) 58%)}
+
+/* about */
+.about-top{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.face{width:74px;height:74px;border-radius:50%;border:2px solid var(--ink);background:var(--peach);display:grid;place-items:center;font:400 34px var(--serif);flex:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{font:12.5px var(--mono);border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;background:var(--paper)}
+
+/* experience */
+.tabs{display:flex;border-bottom:2px solid var(--ink)}
+.tabs button{padding:10px 16px;font:500 13px var(--mono);border-right:2px solid var(--ink)}
+.tabs button.on{background:var(--sage)}
+.pane{display:none}.pane.on{display:block}
+.pane .role{font:500 14px var(--mono);color:var(--soft);margin:2px 0 12px}
+.pane ul{list-style:none}
+.pane li{position:relative;padding-left:22px;margin-bottom:9px}
+.pane li::before{content:"✦";position:absolute;left:0;font-size:12px;top:3px}
+.pane b{font-weight:700}
+
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.pcard{border:2px solid var(--ink);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
+.pcard:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.pcard .emoji{font-size:28px}
+.pcard p{font-size:14.5px;flex:1}
+.pcard .chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font:11.5px var(--mono);background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:1px 7px}
+.links{display:flex;gap:10px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);border-radius:8px;padding:6px 12px;font:500 13px var(--mono);text-decoration:none;background:var(--card);transition:background .15s}
+.btn:hover{background:var(--butter)}
+.btn.dark{background:var(--ink);color:var(--card)} .btn.dark:hover{background:#3a3633}
+
+/* skills json */
+.json{font:14px/1.75 var(--mono);white-space:pre;background:#1d1b19;color:#e9e3d8;border-radius:8px;padding:18px 20px;overflow:auto}
+.json .k{color:#ffd3b0}.json .s{color:#b9dfb1}.json .c{color:#8b847b}
+
+/* certificates */
+.certs{list-style:none;display:grid;gap:10px}
+.certs li{display:flex;gap:14px;align-items:center;border:2px solid var(--ink);border-radius:10px;padding:10px 14px}
+.certs .badge{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:20px;flex:none}
+.certs small{display:block;font:12.5px var(--mono);color:var(--soft)}
+
+/* contact */
+.contact-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1.5px dashed #c9c1b6;text-decoration:none}
+.contact-row:last-child{border:0}
+.contact-row .ic{width:42px;height:42px;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center}
+.contact-row .ic svg{width:22px;height:22px;fill:currentColor}
+.contact-row div{flex:1}
+.contact-row small{display:block;font:12.5px var(--mono);color:var(--soft)}
+.contact-row:hover .ic{background:var(--butter)}
+
+/* terminal */
+.term{background:#1d1b19;color:#e9e3d8;font:14px/1.7 var(--mono);padding:16px 18px;height:330px;overflow:auto;cursor:text}
+.term .p{color:#9fd39a}.term .e{color:#ffb4a2}.term a{color:#ffd3b0}
+.term input{background:none;border:0;outline:0;color:inherit;font:inherit;width:70%}
+
+/* ---------- small screens ---------- */
+@media (max-width:760px){
+  body{overflow:auto}
+  .menubar .m,#clock{display:none}
+  .icons{position:static;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:row;gap:10px;padding:22px 14px 0}
+  .icon{width:auto}
+  .hero{position:static;text-align:left;max-width:none;padding:26px 22px 0}
+  .sticky{position:static!important;width:auto;margin:26px 22px;transform:none!important}
+  #desk{position:relative;inset:auto;padding-top:38px;padding-bottom:100px}
+  .win{position:fixed!important;inset:46px 8px 90px 8px!important;width:auto!important;height:auto!important;max-height:none;z-index:60!important}
+  .bar{cursor:default}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a href="#top" class="logo">NI<span class="logo-dot">.</span></a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn btn-outline resume-btn" href="assets/Namratha_Indla_Resume.pdf" download>Resume ↓</a>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-      <span></span><span></span><span></span>
-    </button>
+<!-- menu bar -->
+<header class="menubar">
+  <span class="brand"><i></i>namratha.os</span>
+  <button class="m" data-open="about">About</button>
+  <button class="m" data-open="work">Experience</button>
+  <button class="m" data-open="projects">Projects</button>
+  <button class="m" data-open="contact">Contact</button>
+  <div class="right">
+    <span><span class="status-dot"></span>open to SWE roles</span>
+    <span id="clock">Boston</span>
   </div>
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-    <a href="assets/Namratha_Indla_Resume.pdf" download>Download Resume</a>
-  </nav>
 </header>
 
-<main id="main">
+<main id="desk">
+  <!-- desktop icons -->
+  <nav class="icons" aria-label="Open a window">
+    <button class="icon" data-open="about"><span class="tile" style="background:var(--peach)">👋</span>about-me.txt</button>
+    <button class="icon" data-open="work"><span class="tile" style="background:var(--sage)">💼</span>experience</button>
+    <button class="icon" data-open="projects"><span class="tile" style="background:var(--lilac)">🗂️</span>projects</button>
+    <button class="icon" data-open="skills"><span class="tile" style="background:var(--sky)">🧩</span>skills.json</button>
+    <button class="icon" data-open="certs"><span class="tile" style="background:var(--butter)">🏅</span>certificates</button>
+    <button class="icon" data-open="terminal"><span class="tile" style="background:#d9d2c7">⌨️</span>terminal</button>
+    <button class="icon" data-open="contact"><span class="tile" style="background:var(--rose)">💌</span>say hi</button>
+    <a class="icon" href="https://indlanamratha.github.io/assets/Namratha_Indla_Resume.pdf" target="_blank" rel="noopener" style="text-decoration:none"><span class="tile" style="background:#fff">📄</span>resume.pdf</a>
+  </nav>
 
-  <!-- ============ HERO ============ -->
-  <section id="top" class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow mono">who@this-portfolio ~ % whoami</p>
-        <h1 class="hero-name">Namratha Indla</h1>
-        <p class="hero-role">Data Scientist — Machine Learning &amp; Applied&nbsp;AI</p>
-        <p class="hero-pitch">I build machine learning pipelines end to end — cleaning and exploring data, engineering features, training and explaining models, then shipping them as something usable. Currently finishing an MS in Information Technology at UMass Boston.</p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="#contact" class="btn btn-outline">Get in Touch</a>
-        </div>
+  <div class="hero">
+    <div class="hi">hi there <span class="wave">👋</span> I'm</div>
+    <h1>Namratha Indla</h1>
+    <p>I build backend systems in Java and Python.<br>Friends call me <span class="hl">Nam</span>.</p>
+  </div>
 
-        <div class="stat-strip">
-          <div class="stat-card stat-teal">
-            <span class="stat-num">5</span>
-            <span class="stat-label">Projects Shipped</span>
-          </div>
-          <div class="stat-card stat-violet">
-            <span class="stat-num">98.25%</span>
-            <span class="stat-label">Peak Model Accuracy</span>
-          </div>
-          <div class="stat-card stat-amber">
-            <span class="stat-num">3.8</span>
-            <span class="stat-label">GPA / 4.0</span>
-          </div>
-          <div class="stat-card stat-rose">
-            <span class="stat-num">4</span>
-            <span class="stat-label">Certifications</span>
-          </div>
-        </div>
+  <div class="sticky" id="note1" style="background:var(--butter);left:58vw;top:34px;transform:rotate(-2.5deg)">
+    <b>RIGHT NOW</b>Building a computer vision prototype at UMass Boston that tracks people across body-camera video.
+  </div>
+  <div class="sticky" id="note2" style="background:var(--sage);left:calc(58vw + 250px);top:74px;transform:rotate(2deg)">
+    <b>ABOUT ME</b>A developer who keeps learning and works hard to get a little better every day.
+  </div>
+
+  <!-- ===== WINDOWS ===== -->
+  <section class="win" id="w-about" data-title="about-me.txt" data-color="var(--peach)" data-x="0.15" data-y="0.06" data-w="520">
+    <div class="body">
+      <div class="about-top">
+        <div class="face">N</div>
+        <div><h2>Hi, I'm Nam.</h2><div class="muted mono">software engineer · Boston, MA</div></div>
       </div>
+      <p>I grew up in Gudur, a small town in India, studied computer science in Chennai, and came to Boston for my master's at UMass Boston.</p>
+      <p style="margin-top:10px">Most of my work has been on the backend. At <b>BNP Paribas</b> I spent two years building Spring Boot services and REST APIs, and I learned to care about the boring parts too: slow queries, missing tests, manual deployments. Fixing those made response times <b>30%</b> faster and data retrieval <b>40%</b> faster.</p>
+      <p style="margin-top:10px">These days I'm building a computer vision prototype for a research team, and I'm a TA for Computer Architecture, which mostly means explaining why the cache missed.</p>
+      <p style="margin-top:10px">If you're hiring, or just want to talk shop, <button class="hl" data-open="contact" style="font-weight:700">say hi</button>.</p>
+      <div class="facts"><span>📍 Boston, MA</span><span>🎓 MS IT, Dec 2026</span><span>☕ Java + Python</span><span>🚀 open to SWE roles</span></div>
+    </div>
+  </section>
 
-      <div class="hero-card mono" aria-label="Summary metrics, styled as a model evaluation report">
-        <div class="card-titlebar">
-          <span class="card-dots"><i></i><i></i><i></i></span>
-          <span class="card-filename">candidate_report.py — output</span>
-        </div>
-        <pre class="card-body"><span class="c-comment"># classification_report(namratha, role="data_scientist")</span>
-
-<span class="c-key">precision</span>    <span class="c-val">flagship model: 98.25%</span>
-<span class="c-key">roc_auc</span>      <span class="c-val">99.70%</span>
-<span class="c-key">projects</span>     <span class="c-val">5 shipped, all documented</span>
-<span class="c-key">gpa</span>          <span class="c-val">3.80 / 4.00</span>
-<span class="c-key">certs</span>        <span class="c-val">AWS · Azure · DataCamp</span>
-<span class="c-key">stack</span>        <span class="c-val">Python · SQL · Java · AWS</span>
-
-<span class="c-comment"># verdict</span>
-<span class="c-out">&gt;&gt;&gt; ready_for_interview = True</span></pre>
+  <section class="win" id="w-work" data-title="experience" data-color="var(--sage)" data-x="0.3" data-y="0.12" data-w="620">
+    <div class="tabs">
+      <button class="on" data-tab="t1">UMass Boston</button>
+      <button data-tab="t2">BNP Paribas</button>
+      <button data-tab="t3">Pantech</button>
+    </div>
+    <div class="body">
+      <div class="pane on" id="t1">
+        <h3>University of Massachusetts Boston</h3>
+        <div class="role">Software Engineer – Computer Vision Research Prototype · Oct 2026 – now</div>
+        <ul>
+          <li>Built a Python pipeline with <b>YOLOv8 Pose</b> and <b>ByteTrack</b> that finds people in body-camera clips and keeps the same ID on each person from frame to frame.</li>
+          <li>Standardized all footage to <b>1280×720 at 30 FPS</b> with FFmpeg so every clip is processed the same way.</li>
+          <li>Wrote rules over <b>17 body keypoints</b> that turn raw poses into events like "hands raised" or "lying down", each with a timestamp.</li>
+          <li>Built a <b>JavaScript + HTML5 Canvas</b> dashboard where researchers watch the video with tracking boxes and skeletons drawn on top.</li>
+          <li>Checked <b>60 sampled frames</b> by hand with the team and fixed identity errors caused by people blocking each other or the camera moving.</li>
+        </ul>
+      </div>
+      <div class="pane" id="t2">
+        <h3>BNP Paribas</h3>
+        <div class="role">Software Engineer Intern · Chennai · Jul 2022 – Jul 2024</div>
+        <ul>
+          <li>Built backend components in <b>Java (Spring Boot)</b> for internal business applications and reworked their workflows, improving processing efficiency by <b>35%</b>.</li>
+          <li>Designed <b>REST APIs</b> between frontend and backend services and cut response times by <b>30%</b>.</li>
+          <li>Tuned <b>SQL</b> queries behind core workflows, making data retrieval <b>40%</b> faster.</li>
+          <li>Wrote unit and integration tests with <b>JUnit</b> and <b>Mockito</b> and brought my modules to <b>90%</b> coverage.</li>
+          <li>Automated builds and releases with <b>Git, Maven and Jenkins</b>, cutting manual deployment work by <b>25%</b>.</li>
+        </ul>
+      </div>
+      <div class="pane" id="t3">
+        <h3>Pantech E-Learning</h3>
+        <div class="role">Software Engineer Intern · Chennai · Jan 2022 – Jun 2022</div>
+        <ul>
+          <li>Built <b>React.js</b> screens from modular components, improving frontend responsiveness by <b>30%</b>.</li>
+          <li>Built <b>Python</b> REST APIs that moved data between modules and cut manual processing by <b>35%</b>.</li>
+          <li>Designed <b>PostgreSQL</b> tables and queries for the backend.</li>
+          <li>Tested endpoints with <b>Postman</b> and <b>Pytest</b> before features were handed off.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ============ ABOUT ============ -->
-  <section id="about" class="section">
-    <div class="wrap">
-      <p class="section-eyebrow mono">01 — About</p>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>Data scientist who works across the whole machine learning process — cleaning and exploring data, engineering features, training models, and getting them into production. Most recently compared 9 algorithms on a clinical classification task and landed on an ensemble hitting <strong>98.25% accuracy</strong> and <strong>99.70% ROC-AUC</strong>, backed by AWS infrastructure and full-stack development experience.</p>
-          <p>AWS Academy Cloud Foundations graduate, Microsoft Certified: Azure Fundamentals, and DataCamp-certified AI Engineer for Data Scientists.</p>
-        </div>
-        <dl class="about-facts">
-          <div><dt>Based in</dt><dd>Boston, MA</dd></div>
-          <div><dt>Studying</dt><dd>MS Information Technology, UMass Boston</dd></div>
-          <div><dt>Open to</dt><dd>Data Science &amp; ML roles</dd></div>
-          <div><dt>Relocating to</dt><dd>NJ / NYC for the right role</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROJECTS ============ -->
-  <section id="projects" class="section section-alt">
-    <div class="wrap">
-      <p class="section-eyebrow mono">02 — Projects</p>
-      <h2 class="section-title">Things I've shipped</h2>
-
-      <div class="projects-grid">
-
-        <article class="project-card project-card--feature">
-          <div class="project-top">
-            <span class="lang-dot lang-notebook"></span>
-            <span class="project-lang mono">Jupyter Notebook</span>
+  <section class="win" id="w-projects" data-title="projects/" data-color="var(--lilac)" data-x="0.2" data-y="0.1" data-w="760">
+    <div class="body">
+      <div class="pgrid">
+        <article class="pcard">
+          <div class="emoji">💊</div>
+          <h3>MedSignal</h3>
+          <p>A drug-safety platform. It pulls 648K+ FDA adverse-event reports into 543K+ clean records, serves them through a FastAPI backend, and answers questions about drug labels with RAG search.</p>
+          <div class="chips"><span>Python</span><span>FastAPI</span><span>DuckDB</span><span>dbt</span><span>Docker</span></div>
+          <div class="links">
+            <a class="btn dark" href="https://medsignal.streamlit.app" target="_blank" rel="noopener">▶ live demo</a>
+            <a class="btn" href="https://github.com/indlanamratha/medsignal" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24"><use href="#i-gh"/></svg>code</a>
           </div>
-          <h3><a href="https://github.com/indlanamratha/breast-cancer-prediction" target="_blank" rel="noopener">Breast Cancer Prediction</a></h3>
-          <p>End-to-end ML pipeline diagnosing malignant vs. benign tumors. Compared 9 algorithms, engineered domain-informed features, and explained predictions with SHAP.</p>
-          <div class="project-stats mono">
-            <span><strong>98.25%</strong> accuracy</span>
-            <span><strong>99.70%</strong> ROC-AUC</span>
-          </div>
-          <div class="project-tags">
-            <span>Scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>SHAP</span><span>Gradio</span>
-          </div>
-          <a class="project-link" href="https://github.com/indlanamratha/breast-cancer-prediction" target="_blank" rel="noopener">View repository →</a>
         </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <span class="lang-dot lang-java"></span>
-            <span class="project-lang mono">Java</span>
+        <article class="pcard">
+          <div class="emoji">🎥</div>
+          <h3>VisionTrack</h3>
+          <p>Finds and tracks people in video with YOLOv8, cleans up the footage with FFmpeg and draws the results back onto each frame. I built it as a demo, and it got me my research role.</p>
+          <div class="chips"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>FFmpeg</span></div>
+          <div class="links">
+            <a class="btn" href="https://github.com/indlanamratha/visiontrack" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24"><use href="#i-gh"/></svg>code</a>
           </div>
-          <h3><a href="https://github.com/indlanamratha/blood-bank-management" target="_blank" rel="noopener">Blood Bank Management</a></h3>
-          <p>Cloud-ready donation &amp; inventory platform. Spring Boot backend, MySQL, a caching layer, and parameterized queries closing off SQL-injection paths.</p>
-          <div class="project-tags">
-            <span>Java</span><span>Spring Boot</span><span>MySQL</span><span>AWS</span>
-          </div>
-          <a class="project-link" href="https://github.com/indlanamratha/blood-bank-management" target="_blank" rel="noopener">View repository →</a>
         </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <span class="lang-dot lang-python"></span>
-            <span class="project-lang mono">Python</span>
-          </div>
-          <h3><a href="https://github.com/indlanamratha/malicious-url-detection" target="_blank" rel="noopener">Malicious URL Detection</a></h3>
-          <p>Real-time phishing/malware classifier. A lightweight client-side pre-filter resolves obvious cases instantly; only ambiguous URLs reach the server-side ML model.</p>
-          <div class="project-tags">
-            <span>Python</span><span>Flask</span><span>JavaScript</span>
-          </div>
-          <a class="project-link" href="https://github.com/indlanamratha/malicious-url-detection" target="_blank" rel="noopener">View repository →</a>
+        <article class="pcard">
+          <div class="emoji">📡</div>
+          <h3>Service Monitor</h3>
+          <p>A real-time dashboard that watches servers and services, stores their health checks and shouts when something goes down. Building it now.</p>
+          <div class="chips"><span>Spring Boot</span><span>PostgreSQL</span><span>Redis</span><span>React</span></div>
+          <div class="links"><span class="btn" style="opacity:.6;cursor:default">🛠 in progress</span></div>
         </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <span class="lang-dot lang-python"></span>
-            <span class="project-lang mono">Python</span>
-          </div>
-          <h3><a href="https://github.com/indlanamratha/housing-data-analysis" target="_blank" rel="noopener">Housing Data Analysis</a></h3>
-          <p>Pipeline turning raw listings into pricing-trend insights — crawling, SQLite storage, and descriptive/sentiment/regression analysis.</p>
-          <div class="project-tags">
-            <span>Pandas</span><span>SQLite</span><span>Matplotlib</span>
-          </div>
-          <a class="project-link" href="https://github.com/indlanamratha/housing-data-analysis" target="_blank" rel="noopener">View repository →</a>
-        </article>
-
-        <article class="project-card">
-          <div class="project-top">
-            <span class="lang-dot lang-docs"></span>
-            <span class="project-lang mono">Systems Design</span>
-          </div>
-          <h3><a href="https://github.com/indlanamratha/hapms" target="_blank" rel="noopener">HAPMS</a></h3>
-          <p>Full systems-analysis project for a hospital appointment platform — 8 UML diagrams, a 3NF schema, and a feasibility/technology recommendation.</p>
-          <div class="project-tags">
-            <span>UML</span><span>MySQL</span><span>Agile</span>
-          </div>
-          <a class="project-link" href="https://github.com/indlanamratha/hapms" target="_blank" rel="noopener">View repository →</a>
-        </article>
-
       </div>
     </div>
   </section>
 
-  <!-- ============ SKILLS ============ -->
-  <section id="skills" class="section">
-    <div class="wrap">
-      <p class="section-eyebrow mono">03 — Skills</p>
-      <h2 class="section-title">Technical toolkit</h2>
-
-      <div class="skills-code mono" aria-label="Technical skills, presented as a Python dictionary">
-        <div class="card-titlebar">
-          <span class="card-dots"><i></i><i></i><i></i></span>
-          <span class="card-filename">skills.py</span>
-        </div>
-        <pre class="card-body"><span class="c-key">technical_skills</span> = {
-    <span class="c-str">"languages"</span>:   [<span class="c-str">"Python"</span>, <span class="c-str">"SQL"</span>, <span class="c-str">"JavaScript"</span>, <span class="c-str">"Java"</span>, <span class="c-str">"C"</span>],
-    <span class="c-str">"ml_and_data"</span>: [<span class="c-str">"Scikit-learn"</span>, <span class="c-str">"XGBoost"</span>, <span class="c-str">"LightGBM"</span>, <span class="c-str">"SHAP"</span>,
-                   <span class="c-str">"Pandas"</span>, <span class="c-str">"NumPy"</span>, <span class="c-str">"Matplotlib"</span>, <span class="c-str">"Seaborn"</span>],
-    <span class="c-str">"cloud_and_db"</span>: [<span class="c-str">"AWS"</span>, <span class="c-str">"Azure"</span>, <span class="c-str">"Google Cloud"</span>, <span class="c-str">"MySQL"</span>, <span class="c-str">"SQLite"</span>],
-    <span class="c-str">"frameworks"</span>:  [<span class="c-str">"React"</span>, <span class="c-str">"Spring Boot"</span>, <span class="c-str">"Flask"</span>, <span class="c-str">"Bootstrap"</span>],
-    <span class="c-str">"tools"</span>:       [<span class="c-str">"Git"</span>, <span class="c-str">"Jenkins"</span>, <span class="c-str">"Jupyter"</span>, <span class="c-str">"VS Code"</span>],
-}</pre>
-      </div>
+  <section class="win" id="w-skills" data-title="skills.json" data-color="var(--sky)" data-x="0.42" data-y="0.16" data-w="480">
+    <div class="body">
+<div class="json"><span class="c">// things I reach for, roughly in order</span>
+{
+  <span class="k">"languages"</span>: [<span class="s">"Java"</span>, <span class="s">"Python"</span>, <span class="s">"JavaScript"</span>, <span class="s">"SQL"</span>, <span class="s">"C"</span>],
+  <span class="k">"backend"</span>:   [<span class="s">"Spring Boot"</span>, <span class="s">"FastAPI"</span>, <span class="s">"Flask"</span>, <span class="s">"REST"</span>, <span class="s">"Pydantic"</span>],
+  <span class="k">"frontend"</span>:  [<span class="s">"React.js"</span>, <span class="s">"HTML5 Canvas"</span>, <span class="s">"CSS3"</span>],
+  <span class="k">"data"</span>:      [<span class="s">"PostgreSQL"</span>, <span class="s">"MySQL"</span>, <span class="s">"Redis"</span>, <span class="s">"DuckDB"</span>],
+  <span class="k">"shipping"</span>:  [<span class="s">"Docker"</span>, <span class="s">"Jenkins"</span>, <span class="s">"GitHub Actions"</span>, <span class="s">"Maven"</span>],
+  <span class="k">"cloud"</span>:     [<span class="s">"AWS: S3, EC2, Lambda, CloudWatch"</span>],
+  <span class="k">"testing"</span>:   [<span class="s">"JUnit"</span>, <span class="s">"Mockito"</span>, <span class="s">"Pytest"</span>, <span class="s">"Postman"</span>],
+  <span class="k">"ai_ml"</span>:     [<span class="s">"RAG"</span>, <span class="s">"YOLOv8"</span>, <span class="s">"OpenCV"</span>, <span class="s">"LightGBM"</span>],
+  <span class="k">"learning"</span>:  <span class="s">"always something"</span>
+}</div>
     </div>
   </section>
 
-  <!-- ============ CERTIFICATIONS ============ -->
-  <section id="certifications" class="section section-alt">
-    <div class="wrap">
-      <p class="section-eyebrow mono">04 — Certifications</p>
-      <h2 class="section-title">Credentials</h2>
-
-      <div class="cert-grid">
-        <div class="cert-card cert-ms">
-          <span class="cert-badge">MS</span>
-          <h3>Microsoft Certified: Azure Fundamentals</h3>
-          <p class="cert-issuer mono">Microsoft · Aug 2026</p>
-        </div>
-        <div class="cert-card cert-aws">
-          <span class="cert-badge">AWS</span>
-          <h3>AWS Academy Graduate — Cloud Foundations</h3>
-          <p class="cert-issuer mono">Amazon Web Services · Jun 2026</p>
-        </div>
-        <div class="cert-card cert-dc">
-          <span class="cert-badge">DC</span>
-          <h3>AI Engineer for Data Scientists Associate</h3>
-          <p class="cert-issuer mono">DataCamp · Jul 2026</p>
-        </div>
-        <div class="cert-card cert-gc">
-          <span class="cert-badge">GC</span>
-          <h3>Associate Cloud Engineer Track</h3>
-          <p class="cert-issuer mono">Google Cloud</p>
-        </div>
-      </div>
+  <section class="win" id="w-certs" data-title="certificates/" data-color="var(--butter)" data-x="0.38" data-y="0.2" data-w="470">
+    <div class="body">
+      <ul class="certs">
+        <li><span class="badge" style="background:var(--sage)">🤖</span><div><b>AI Engineer for Data Scientists Associate</b><small>DataCamp · Jul 2026</small></div></li>
+        <li><span class="badge" style="background:var(--peach)">☁️</span><div><b>AWS Academy Graduate – Cloud Foundations</b><small>AWS Academy · Jun 2026</small></div></li>
+        <li><span class="badge" style="background:var(--sky)">🌐</span><div><b>Associate Cloud Engineer Track</b><small>Google Cloud Learning Services · 2026</small></div></li>
+        <li><span class="badge" style="background:var(--lilac)">✨</span><div><b>AI Skills Fest</b><small>Microsoft · 2026</small></div></li>
+        <li><span class="badge" style="background:var(--butter)">🐍</span><div><b>Programming in Python</b><small>Coursera · 2022</small></div></li>
+        <li><span class="badge" style="background:var(--rose)">🐍</span><div><b>Programming Fundamentals Using Python</b><small>Infosys Springboard · 2022</small></div></li>
+      </ul>
     </div>
   </section>
 
-  <!-- ============ EXPERIENCE ============ -->
-  <section id="experience" class="section">
-    <div class="wrap">
-      <p class="section-eyebrow mono">05 — Experience</p>
-      <h2 class="section-title">Where I've worked</h2>
-
-      <ol class="timeline">
-        <li class="timeline-item">
-          <div class="timeline-date mono">Feb 2026 – Jul 2026</div>
-          <div class="timeline-content">
-            <h3>Data Science Intern — AI/ML</h3>
-            <p class="timeline-org">Gradient Lab · Remote</p>
-            <ul class="timeline-bullets">
-              <li>Built and owned a full ML pipeline for breast cancer diagnosis classification on the Wisconsin Diagnostic dataset (569 patient samples, 30 measurements) — raw data through a deployed prediction tool.</li>
-              <li>Engineered 3 domain-informed interaction features capturing tumor shape and boundary complexity, validated via Random Forest feature importance.</li>
-              <li>Compared 9 classification algorithms with 5-fold cross-validation, then combined the top 3 into a soft-voting ensemble reaching <strong>98.25% accuracy, 100% precision, and 99.70% ROC-AUC</strong> — it caught every malignant case in the test set with zero false alarms on benign ones.</li>
-              <li>Applied SHAP to explain individual and global predictions, then shipped a Gradio app so someone could enter patient measurements and get a diagnosis with a confidence score.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="timeline-date mono">Jul 2022 – Dec 2022</div>
-          <div class="timeline-content">
-            <h3>Machine Learning Intern</h3>
-            <p class="timeline-org">Pantech E-Learning · Onsite</p>
-            <ul class="timeline-bullets">
-              <li>Worked with several structured datasets — cleaning missing values, encoding categorical fields, and normalizing everything for both supervised and unsupervised models.</li>
-              <li>Built and tuned classification, regression, and clustering models in Scikit-learn, checking performance with accuracy, precision/recall, and error metrics.</li>
-              <li>Used Pandas and Matplotlib for EDA and visualization to spot feature relationships and outliers before choosing a model for each task.</li>
-              <li>Presented results to mentors regularly, sharpening how technical output gets communicated to a non-technical audience.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="timeline-date mono">Apr 2023 – Jul 2023</div>
-          <div class="timeline-content">
-            <h3>Consultant, Virtual Experience Program</h3>
-            <p class="timeline-org">Forage</p>
-            <ul class="timeline-bullets">
-              <li>Advised a simulated client on UX redesign strategy, weighing implementation paths against business impact and cost before recommending one.</li>
-              <li>Worked through multi-part business and technical escalations using structured debugging and impact-assessment frameworks.</li>
-              <li>Explained technical trade-offs to stakeholders in a way they could act on — practice for the communication side of technical account management.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-
-      <div class="education-row">
-        <div class="education-item">
-          <h3>MS, Information Technology</h3>
-          <p class="mono">University of Massachusetts Boston · GPA 3.8/4.0 · 2025–2026</p>
-        </div>
-        <div class="education-item">
-          <h3>BS, Computer Science &amp; Engineering</h3>
-          <p class="mono">RMD Engineering College, Chennai · CGPA 8.63/10 · 2020–2024</p>
-        </div>
-      </div>
-    </div>
+  <section class="win" id="w-terminal" data-title="terminal — type help" data-color="#d9d2c7" data-x="0.46" data-y="0.3" data-w="540">
+    <div class="term" id="term"><div id="tout"></div><div><span class="p">nam@boston ~ $</span> <input id="tin" aria-label="Terminal input" autocomplete="off" spellcheck="false"></div></div>
   </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" class="section contact-section">
-    <div class="wrap">
-      <p class="section-eyebrow mono">06 — Contact</p>
-      <h2 class="section-title">Let's talk</h2>
-      <p class="contact-lead">Looking for a data science or ML role where I can take a project from raw data through to something people actually use. Based in Boston, open to relocating to NJ/NYC.</p>
-      <div class="contact-links">
-        <a href="mailto:namrathaindla62@gmail.com" class="btn btn-primary">namrathaindla62@gmail.com</a>
-        <a href="https://github.com/indlanamratha" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
-        <a href="https://linkedin.com/in/namratha-indla-88b658248" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
-      </div>
+  <section class="win" id="w-contact" data-title="say-hi.app" data-color="var(--rose)" data-x="0.52" data-y="0.14" data-w="430">
+    <div class="body">
+      <h2>Let's talk.</h2>
+      <p class="muted" style="margin-bottom:10px">I usually reply within a day.</p>
+      <a class="contact-row" href="mailto:Namratha.Indla001@umb.edu"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></span><div><b>Email</b><small>Namratha.Indla001@umb.edu</small></div>→</a>
+      <a class="contact-row" href="https://linkedin.com/in/namratha-indla-88b658248" target="_blank" rel="noopener"><span class="ic" style="color:#0a66c2"><svg viewBox="0 0 24 24"><use href="#i-in"/></svg></span><div><b>LinkedIn</b><small>linkedin.com/in/namratha-indla</small></div>↗</a>
+      <a class="contact-row" href="https://github.com/indlanamratha" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg></span><div><b>GitHub</b><small>github.com/indlanamratha</small></div>↗</a>
+      <a class="contact-row" href="https://indlanamratha.github.io" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg></span><div><b>Portfolio</b><small>indlanamratha.github.io (you're here)</small></div>↗</a>
+      <a class="contact-row" href="https://indlanamratha.github.io/assets/Namratha_Indla_Resume.pdf" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg></span><div><b>Resume</b><small>one page, PDF</small></div>↓</a>
     </div>
   </section>
-
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p class="mono">© 2026 Namratha Indla — built by hand, deployed on GitHub Pages.</p>
-  </div>
-</footer>
+<!-- dock with real logos -->
+<nav class="dock" aria-label="Links">
+  <a href="https://github.com/indlanamratha" target="_blank" rel="noopener" data-tip="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg></a>
+  <a href="https://linkedin.com/in/namratha-indla-88b658248" target="_blank" rel="noopener" data-tip="LinkedIn" aria-label="LinkedIn" style="color:#0a66c2"><svg viewBox="0 0 24 24"><use href="#i-in"/></svg></a>
+  <a href="mailto:Namratha.Indla001@umb.edu" data-tip="Email" aria-label="Email"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></a>
+  <a href="https://indlanamratha.github.io" data-tip="Portfolio" aria-label="Portfolio"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg></a>
+  <a href="https://indlanamratha.github.io/assets/Namratha_Indla_Resume.pdf" target="_blank" rel="noopener" data-tip="Resume" aria-label="Resume"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg></a>
+  <span class="sep"></span>
+  <button data-open="terminal" data-tip="Terminal" aria-label="Terminal"><svg viewBox="0 0 24 24"><use href="#i-term"/></svg></button>
+</nav>
 
-<script src="js/script.js"></script>
+<!-- icon sprites -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1.8 2L12 12.3 20.2 6H3.8zM21 7.8l-9 6.9-9-6.9V18h18V7.8z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm7.9 10h-3.4a17 17 0 0 0-1.6-6.9A9 9 0 0 1 19.9 11zM12 3.1c1.1 1.4 2.3 4 2.5 7.9h-5c.2-3.9 1.4-6.5 2.5-7.9zM9.1 4.1A17 17 0 0 0 7.5 11H4.1a9 9 0 0 1 5-6.9zM4.1 13h3.4a17 17 0 0 0 1.6 6.9A9 9 0 0 1 4.1 13zm7.9 7.9c-1.1-1.4-2.3-4-2.5-7.9h5c-.2 3.9-1.4 6.5-2.5 7.9zm2.9-1A17 17 0 0 0 16.5 13h3.4a9 9 0 0 1-5 6.9z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 1H5a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8l-7-7zm0 2.8L18.2 8H14V3.8zM7 12h10v1.8H7V12zm0 4h10v1.8H7V16zm0-8h5v1.8H7V8z"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="M2 3h20a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h18V5H3zm2.3 3.3 1.4-1.4L11 11.2l-4.3 4.3-1.4-1.4 2.9-2.9-2.9-2.9zM12 15h6v2h-6v-2z"/></symbol>
+</svg>
+
+<script>
+const mobile = () => matchMedia('(max-width:760px)').matches;
+function finishBoot(){ if(!mobile() && !location.hash) openWin('about'); }
+
+/* ---------- clock ---------- */
+function tick(){
+  const t = new Date().toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:'America/New_York'});
+  document.getElementById('clock').textContent = 'Boston · ' + t;
+}
+tick(); setInterval(tick, 20000);
+
+/* ---------- window manager ---------- */
+let z = 10;
+document.querySelectorAll('.win').forEach(win => {
+  const bar = document.createElement('div');
+  bar.className = 'bar';
+  bar.style.background = win.dataset.color;
+  bar.innerHTML = `<span class="ttl">${win.dataset.title}</span><button aria-label="Close">×</button>`;
+  win.prepend(bar);
+  bar.querySelector('button').addEventListener('click', () => { win.classList.remove('open'); syncHash(); });
+  win.addEventListener('pointerdown', () => win.style.zIndex = ++z);
+  drag(win, bar);
+});
+
+function place(win){
+  if(win.dataset.placed) return;
+  const W = innerWidth, H = innerHeight - 38;
+  const w = Math.min(+win.dataset.w, W - 40);
+  win.style.width = w + 'px';
+  win.style.left = Math.max(10, Math.min(W - w - 10, W * win.dataset.x)) + 'px';
+  win.style.top = Math.max(10, H * win.dataset.y) + 'px';
+  win.dataset.placed = 1;
+}
+function openWin(id){
+  const win = document.getElementById('w-' + id);
+  if(!win) return;
+  place(win);
+  win.classList.add('open');
+  win.style.zIndex = ++z;
+  if(id === 'terminal') setTimeout(() => document.getElementById('tin').focus(), 50);
+  syncHash(id);
+}
+function syncHash(id){
+  try{ history.replaceState(null, '', id ? '#' + id : location.pathname); }catch(e){}
+}
+document.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openWin(el.dataset.open); }));
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    const top = [...document.querySelectorAll('.win.open')].sort((a,b) => b.style.zIndex - a.style.zIndex)[0];
+    if(top){ top.classList.remove('open'); syncHash(); }
+  }
+});
+
+function drag(el, handle){
+  let sx, sy, ox, oy, on = false;
+  handle.addEventListener('pointerdown', e => {
+    if(mobile() || e.target.closest('button')) return;
+    on = true; sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop;
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove', e => {
+    if(!on) return;
+    el.style.left = Math.max(-el.offsetWidth + 80, Math.min(innerWidth - 80, ox + e.clientX - sx)) + 'px';
+    el.style.top = Math.max(0, Math.min(innerHeight - 120, oy + e.clientY - sy)) + 'px';
+  });
+  handle.addEventListener('pointerup', () => on = false);
+}
+// sticky notes can be moved too
+['note1','note2'].forEach(id => { const n = document.getElementById(id); drag(n, n); });
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+  b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#w-work .pane').forEach(p => p.classList.toggle('on', p.id === b.dataset.tab));
+}));
+
+/* ---------- terminal ---------- */
+const tout = document.getElementById('tout'), tin = document.getElementById('tin');
+const cmds = {
+  help: () => 'commands: <b>about</b>, <b>work</b>, <b>projects</b>, <b>skills</b>, <b>contact</b>, <b>resume</b>, <b>open &lt;window&gt;</b>, <b>clear</b>',
+  about: () => "Nam. Software engineer in Boston. Two years building Spring Boot services at BNP Paribas, now doing computer vision research at UMass Boston.",
+  whoami: () => cmds.about(),
+  work: () => 'UMass Boston (research, 2026–now) · BNP Paribas (SWE intern, 2022–2024) · Pantech E-Learning (SWE intern, 2022)<br>type <b>open work</b> for details',
+  projects: () => 'medsignal · visiontrack · service-monitor (in progress)<br>type <b>open projects</b> to see them',
+  skills: () => 'java · python · javascript · sql · spring boot · fastapi · react · postgres · redis · docker · jenkins · aws',
+  contact: () => 'email: <a href="mailto:Namratha.Indla001@umb.edu">Namratha.Indla001@umb.edu</a><br>linkedin: <a href="https://linkedin.com/in/namratha-indla-88b658248" target="_blank" rel="noopener">namratha-indla</a><br>github: <a href="https://github.com/indlanamratha" target="_blank" rel="noopener">indlanamratha</a>',
+  resume: () => { window.open('https://indlanamratha.github.io/assets/Namratha_Indla_Resume.pdf', '_blank'); return 'opening resume.pdf…'; },
+  ls: () => 'about-me.txt  experience/  projects/  skills.json  certificates/  resume.pdf',
+  date: () => new Date().toString(),
+  coffee: () => '☕ refilled. back to work.',
+  'sudo hire-nam': () => "permission granted 🎉 let's talk: <a href=\"mailto:Namratha.Indla001@umb.edu\">Namratha.Indla001@umb.edu</a>",
+};
+function print(html){ tout.innerHTML += html + '<br>'; document.getElementById('term').scrollTop = 1e9; }
+print('welcome to namratha.os 👋  type <b>help</b> to look around.');
+tin.addEventListener('keydown', e => {
+  if(e.key !== 'Enter') return;
+  const raw = tin.value.trim(); tin.value = '';
+  print('<span class="p">nam@boston ~ $</span> ' + raw.replace(/</g,'&lt;'));
+  if(!raw) return;
+  const c = raw.toLowerCase();
+  if(c === 'clear'){ tout.innerHTML = ''; return; }
+  if(c.startsWith('open ')){ const w = c.slice(5).replace(/[^a-z]/g,''); if(document.getElementById('w-' + w)){ openWin(w); print('opened ' + w); } else print('<span class="e">no window called ' + w + '</span>'); return; }
+  print(cmds[c] ? cmds[c]() : '<span class="e">command not found: ' + c.replace(/</g,'&lt;') + '</span> (try <b>help</b>)');
+});
+document.getElementById('term').addEventListener('click', () => tin.focus());
+
+/* ---------- deep links: /#projects opens that window ---------- */
+const start = location.hash.slice(1);
+if(start && document.getElementById('w-' + start)){ openWin(start); } else { finishBoot(); }
+</script>
 </body>
 </html>
